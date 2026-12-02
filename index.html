@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Эффективное управление муниципальным бюджетным учреждением — МБУ «Зеленстрой»</title>
+
+<!-- Шрифты: Montserrat — заголовки, Inter — текст -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================
+   1. ПЕРЕМЕННЫЕ ФИРМЕННОГО СТИЛЯ
+   ========================================================= */
+:root{
+  --green-900:#1B5E20;
+  --green-700:#2E7D32;
+  --purple-900:#4A148C;
+  --purple-700:#6A1B9A;
+
+  --ink:#17212B;          /* основной тёмный цвет заголовков */
+  --text:#3B4553;         /* основной текст */
+  --muted:#6B7280;        /* второстепенный текст */
+
+  --soft-green:#F4F8F4;   /* светлая плашка под зелёный акцент */
+  --soft-purple:#F6F2FA;  /* светлая плашка под фиолетовый акцент */
+  --line:#E6E8EC;         /* тонкие линии/обводки */
+
+  --grad:linear-gradient(90deg,#2E7D32 0%,#4A148C 100%);       /* декоративные полосы */
+  --grad-diag:linear-gradient(135deg,#2E7D32 0%,#4A148C 100%);
+}
+
+/* =========================================================
+   2. БАЗОВЫЕ НАСТРОЙКИ И ЭКРАННЫЙ ВИД
+   ========================================================= */
+*,
+*::before,
+*::after{ box-sizing:border-box; }
+
+html,body{ margin:0; padding:0; }
+
+body{
+  background:#E8E9EE;                       /* нейтральный фон вокруг слайдов */
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--text);
+  padding:32px 0;
+  -webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+main{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:28px;
+}
+
+/* ---------- Карточка слайда 1280 × 720 (16:9) ---------- */
+.slide{
+  position:relative;
+  width:1280px;
+  height:720px;
+  padding:54px 64px 46px;
+  background:#FFFFFF;
+  overflow:hidden;                          /* ничего не вылезает за границы */
+  display:flex;
+  flex-direction:column;
+  border-radius:6px;
+  box-shadow:0 12px 34px rgba(25,30,50,.14); /* только для экрана, в печати снимается */
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* Тонкая декоративная полоса-градиент сверху контентных слайдов */
+.slide-bar{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:6px;
+  background:var(--grad);
+}
+
+/* ---------- Заголовок слайда с акцентной вертикальной линией ---------- */
+.slide-header{
+  flex:0 0 auto;
+  margin-bottom:24px;
+}
+
+.slide-title{
+  position:relative;
+  margin:0;
+  padding-left:22px;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:34px;
+  font-weight:700;
+  line-height:1.18;
+  letter-spacing:-.4px;
+  color:var(--ink);
+}
+
+.slide-title::before{
+  content:"";
+  position:absolute;
+  left:0; top:3px; bottom:3px;
+  width:7px;
+  border-radius:4px;
+  background:linear-gradient(180deg,#2E7D32 0%,#6A1B9A 100%);
+}
+
+/* ---------- Контентная область ---------- */
+.content{
+  flex:1 1 auto;
+  min-height:0;                             /* важно: не даёт контенту «распирать» слайд */
+  display:flex;
+}
+
+/* Двухколоночная раскладка (текст + медиа) */
+.content--split{
+  gap:40px;
+  align-items:stretch;
+}
+
+.col-text{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.col-media{
+  flex:0 0 500px;
+  min-width:0;
+  display:flex;
+  align-items:center;
+}
+
+.col-media img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:100%;
+  object-fit:cover;
+  border-radius:16px;
+  box-shadow:0 10px 26px rgba(25,30,50,.16);
+}
+
+/* Две фотографии друг под другом (слайд 4) */
+.col-media--stack{
+  flex-direction:column;
+  gap:16px;
+  align-items:stretch;
+}
+.col-media--stack img{
+  width:100%;
+  height:auto;
+  border-radius:16px;
+}
+.col-media--stack img:nth-child(1){ flex:0 0 235px; height:235px; }
+.col-media--stack img:nth-child(2){ flex:0 0 305px; height:305px; }
+
+/* ---------- Типографика ---------- */
+.lead{
+  margin:0;
+  font-size:18px;
+  line-height:1.45;
+  font-weight:500;
+  color:#2B3542;
+}
+
+.body-text{
+  margin:0;
+  font-size:15.5px;
+  line-height:1.6;
+  color:var(--text);
+}
+
+/* ---------- Карточка со списком ---------- */
+.card{
+  background:var(--soft-green);
+  border-left:4px solid var(--green-700);
+  border-radius:14px;
+  padding:18px 22px 18px 20px;
+}
+
+.card--purple{
+  background:var(--soft-purple);
+  border-left-color:var(--purple-700);
+}
+
+.card-title{
+  margin:0 0 4px;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--green-900);
+}
+
+.card--purple .card-title{ color:var(--purple-900); }
+
+.card-sub{
+  margin:0 0 10px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.list li{
+  position:relative;
+  padding-left:18px;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--text);
+}
+
+.list li::before{
+  content:"";
+  position:absolute;
+  left:0; top:7px;
+  width:7px; height:7px;
+  border-radius:2px;
+  background:var(--green-700);
+}
+
+.card--purple .list li::before{ background:var(--purple-700); }
+
+/* ---------- Акцентная плашка ---------- */
+.accent-plaque{
+  margin-top:auto;
+  padding:16px 20px;
+  border-radius:14px;
+  border:1px solid rgba(74,20,140,.15);
+  background:linear-gradient(135deg,rgba(46,125,50,.10) 0%,rgba(74,20,140,.10) 100%);
+  font-size:14.5px;
+  line-height:1.5;
+  font-weight:500;
+  color:#2F3A46;
+}
+
+/* ---------- Список-«фичи» с пилюлями (слайд 3) ---------- */
+.feature-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.feature-list li{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:24px 26px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:var(--soft-green);
+}
+
+.feature-list li:last-child{
+  background:var(--soft-purple);
+  border-color:rgba(106,27,154,.15);
+}
+
+.feature-key{
+  flex:0 0 auto;
+  padding:6px 18px;
+  border-radius:999px;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:#FFFFFF;
+  white-space:nowrap;
+  background:linear-gradient(135deg,#2E7D32 0%,#1B5E20 100%);
+}
+
+.feature-list li:last-child .feature-key{
+  background:linear-gradient(135deg,#6A1B9A 0%,#4A148C 100%);
+}
+
+.feature-list p{
+  margin:0;
+  font-size:16px;
+  line-height:1.5;
+  color:var(--text);
+}
+
+/* ---------- Маркированный список работ (слайд 5) ---------- */
+.work-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.work-list li{
+  position:relative;
+  padding-left:20px;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--text);
+}
+
+.work-list li::before{
+  content:"";
+  position:absolute;
+  left:0; top:6px;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--grad-diag);
+}
+
+.work-list strong{
+  color:var(--green-900);
+  font-weight:600;
+}
+
+/* ---------- Сетка 2×2 фотографий (слайд 5) ---------- */
+.media-grid{
+  flex:0 0 572px;
+  min-width:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:16px;
+}
+
+.media-grid img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(25,30,50,.14);
+}
+
+/* ---------- Три карточки в ряд (слайд 6) ---------- */
+.content--stack{
+  flex-direction:column;
+  justify-content:center;
+  gap:24px;
+}
+
+.triple{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.info-card{
+  position:relative;
+  overflow:hidden;
+  padding:26px 22px 24px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#FFFFFF;
+  box-shadow:0 4px 14px rgba(25,30,50,.05);
+}
+
+.info-card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height:4px;
+  background:var(--grad);
+}
+
+.info-card h3{
+  margin:0 0 10px;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--green-900);
+}
+
+.info-card p{
+  margin:0;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--text);
+}
+
+.info-card--accent{
+  background:linear-gradient(135deg,rgba(46,125,50,.07) 0%,rgba(74,20,140,.09) 100%);
+  border-color:rgba(74,20,140,.16);
+}
+
+.info-card--accent h3{ color:var(--purple-900); }
+
+/* ---------- Слайд 1 «Главный актив — люди» ---------- */
+.content--hero{
+  flex-direction:column;
+  justify-content:center;
+  gap:26px;
+  padding-bottom:30px;
+}
+
+.hero-mark{
+  width:84px;
+  height:5px;
+  border-radius:3px;
+  background:var(--grad);
+}
+
+.hero-text{
+  margin:0;
+  max-width:1040px;
+  font-size:26px;
+  line-height:1.55;
+  color:#2B3542;
+}
+
+.hero-text .hl{
+  color:var(--green-900);
+  font-weight:600;
+}
+
+/* =========================================================
+   3. ТИТУЛЬНЫЙ СЛАЙД
+   ========================================================= */
+.slide--title{
+  padding:0;
+}
+
+.title-bar{
+  flex:0 0 auto;
+  height:8px;
+  background:var(--grad);
+}
+
+.title-body{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 96px;
+}
+
+.title-body h1{
+  margin:0;
+  max-width:1000px;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:46px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-.8px;
+  color:var(--ink);
+}
+
+.subtitle{
+  margin:22px 0 0;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:25px;
+  font-weight:600;
+  color:var(--green-900);
+}
+
+.subtitle::before{
+  content:"";
+  display:inline-block;
+  width:44px;
+  height:4px;
+  margin-right:18px;
+  border-radius:2px;
+  vertical-align:middle;
+  background:var(--grad);
+}
+
+.prepared{
+  margin-top:44px;
+  max-width:660px;
+  padding:20px 26px;
+  border-left:4px solid var(--purple-700);
+  border-radius:14px;
+  background:var(--soft-purple);
+}
+
+.prepared-label{
+  margin-bottom:8px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.prepared-text{
+  font-size:16px;
+  line-height:1.55;
+  color:var(--text);
+}
+
+.prepared-text strong{
+  color:var(--ink);
+  font-weight:600;
+}
+
+.title-footer{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:24px;
+  padding:20px 96px 30px;
+}
+
+.logo{
+  display:block;
+  height:88px;
+  width:auto;
+  object-fit:contain;      /* логотипы не искажаются */
+}
+
+.logo--er{ justify-self:start; }
+.logo--zs{ justify-self:end; }
+
+.year{
+  justify-self:center;
+  font-size:13px;
+  letter-spacing:.5px;
+  color:var(--muted);
+}
+
+/* =========================================================
+   4. ПЕЧАТЬ В PDF
+   ========================================================= */
+@media print{
+
+  /* Стандартный слайд PowerPoint 16:9 — 338.7 × 190.5 мм = 1280 × 720 px */
+  @page{
+    size:338.7mm 190.5mm;
+    margin:0;
+  }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:#FFFFFF;
+  }
+
+  main{
+    display:block;
+    gap:0;
+  }
+
+  .slide{
+    margin:0;
+    border-radius:0;
+    box-shadow:none !important;
+    page-break-after:always;
+    break-after:page;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  /* чтобы не появлялась пустая страница в конце документа */
+  .slide:last-child{
+    page-break-after:auto;
+    break-after:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+  <!-- ============ ТИТУЛЬНЫЙ СЛАЙД ============ -->
+  <section class="slide slide--title">
+    <div class="title-bar"></div>
+
+    <div class="title-body">
+      <h1>Эффективное управление муниципальным бюджетным учреждением</h1>
+      <p class="subtitle">Опыт МБУ «Зеленстрой»</p>
+
+      <div class="prepared">
+        <div class="prepared-label">Подготовил:</div>
+        <div class="prepared-text">
+          директор МБУ «Зеленстрой»<br />
+          <strong>Роман Андреевич Дидковский</strong>,<br />
+          депутат Думы городского округа Тольятти VIII созыва от «Единой России»
+        </div>
+      </div>
+    </div>
+
+    <div class="title-footer">
+      <img class="logo logo--er" src="710px-Логотип_Единая_Россия.png" alt="Логотип партии «Единая Россия»" />
+      <span class="year">2026 год</span>
+      <img class="logo logo--zs" src="лого зс.jpg" alt="Логотип МБУ «Зеленстрой»" />
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 1. Главный актив — люди ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Главный актив — люди</h2>
+    </header>
+
+    <div class="content content--hero">
+      <div class="hero-mark"></div>
+      <p class="hero-text">
+        <span class="hl">Команда МБУ «Зеленстрой»</span> — основа устойчивой и эффективной работы
+        учреждения. За счёт профессионализма сотрудников и слаженности процессов учреждение уверенно
+        справляется с ежедневными задачами по благоустройству и содержанию города.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 2. Сотрудничество с ФСИН России ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Сотрудничество с ФСИН России по Самарской области</h2>
+    </header>
+
+    <div class="content content--split">
+      <div class="col-text">
+
+        <div class="card">
+          <h3 class="card-title">Направления работ</h3>
+          <p class="card-sub">Под контролем сотрудников ФСИН</p>
+          <ul class="list">
+            <li>Санитарная очистка территорий: уборка мусора и листвы</li>
+            <li>Лесовосстановление и посадка леса</li>
+          </ul>
+        </div>
+
+        <div class="card card--purple">
+          <h3 class="card-title">Практический эффект для учреждения</h3>
+          <ul class="list">
+            <li>Привлечение дополнительных трудоспособных работников</li>
+            <li>Высвобождение постоянных сотрудников для более сложных и профильных задач</li>
+            <li>Оптимизация расходов на оплату отпускных за счёт формата срочных договоров</li>
+          </ul>
+        </div>
+
+        <div class="accent-plaque">
+          Социальная ответственность — это реальный инструмент ресоциализации: возможность принести
+          пользу городу, доказать готовность к исправлению и укрепить социальную устойчивость.
+        </div>
+
+      </div>
+
+      <div class="col-media">
+        <img src="фсин.jpg" alt="Совместные работы с ФСИН России по Самарской области" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 3. Обучение и повышение квалификации ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Обучение и повышение квалификации</h2>
+    </header>
+
+    <div class="content content--stack">
+      <p class="lead">
+        Мы системно направляем сотрудников на профильное обучение и программы повышения квалификации.
+      </p>
+
+      <ul class="feature-list">
+        <li>
+          <span class="feature-key">Цель</span>
+          <p>Расширить пул специалистов, способных самостоятельно выполнять сложные и нестандартные задачи.</p>
+        </li>
+        <li>
+          <span class="feature-key">Результат</span>
+          <p>
+            Снижение зависимости от внешних подрядчиков, повышение качества работ и более устойчивая
+            работа учреждения в течение всего года.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 4. Укрепляем материально-техническую базу ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Укрепляем материально-техническую базу</h2>
+    </header>
+
+    <div class="content content--split">
+      <div class="col-text" style="justify-content:center;">
+        <p class="lead">
+          Обновление парка техники и оборудования позволяет выполнять больше работ собственными силами,
+          экономя на аренде спецтехники и услугах подрядчиков.
+        </p>
+        <p class="body-text">
+          Например, манипулятор грузоподъёмностью 8 тонн обеспечивает оперативный вывоз незаконных НТО,
+          старых покрышек и крупногабаритных предметов без привлечения сторонней техники.
+          Два «Ледовара» для заливки льда позволяют организовать качественную подготовку ледовых
+          площадок. Зимой 2026–2027 годов в городе будут залиты три катка — по одному в каждом районе.
+        </p>
+      </div>
+
+      <div class="col-media col-media--stack">
+        <img src="манипулятор.jpg" alt="Манипулятор грузоподъёмностью 8 тонн" />
+        <img src="ледовар.png" alt="Два «Ледовара» для заливки льда" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 5. Берём на себя задачи разной сложности ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Берём на себя задачи разной сложности</h2>
+    </header>
+
+    <div class="content content--split">
+      <div class="col-text" style="justify-content:center;">
+        <p class="lead">
+          Функционал учреждения охватывает широкий спектр городских работ — от повседневного содержания
+          до точечного восстановления объектов:
+        </p>
+
+        <ul class="work-list">
+          <li>
+            <strong>Санитарное содержание и работа с НТО:</strong> поддержание порядка на городских
+            территориях и демонтаж/вывоз незаконных объектов.
+          </li>
+          <li>
+            <strong>Посадка леса:</strong> участие в озеленении и восстановлении зелёного фонда.
+          </li>
+          <li>
+            <strong>Эксплуатация городских фонтанов:</strong> летом 2026 года отремонтированы два
+            фонтана — в сквере «Маяк» и у Тольяттинской филармонии.
+          </li>
+          <li>
+            <strong>Благоустройство и МАФ:</strong> ремонт малых архитектурных форм и детских игровых
+            комплексов для безопасного отдыха горожан.
+          </li>
+        </ul>
+      </div>
+
+      <div class="media-grid">
+        <img src="нто.jpg" alt="Работа с незаконными нестационарными торговыми объектами" />
+        <img src="лес.jpg" alt="Посадка леса" />
+        <img src="фонтан.jpg" alt="Эксплуатация городских фонтанов" />
+        <img src="ремонт.jpg" alt="Ремонт малых архитектурных форм и детских игровых комплексов" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 6. Новая производственная база ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Новая производственная база</h2>
+    </header>
+
+    <div class="content content--stack">
+      <p class="lead">
+        В марте 2026 года коллектив переехал на новую производственную площадку, что позволило выстроить
+        процессы на качественно новом уровне:
+      </p>
+
+      <div class="triple">
+        <div class="info-card">
+          <h3>Инфраструктура для техники и материалов</h3>
+          <p>
+            Просторная территория для размещения спецтехники, складские помещения и ремонтная база
+            для своевременного обслуживания машин.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Комфорт для сотрудников</h3>
+          <p>
+            Оборудованные раздевалки, душевые, комнаты отдыха и приёма пищи.
+          </p>
+        </div>
+
+        <div class="info-card info-card--accent">
+          <h3>Итог</h3>
+          <p>
+            Более достойные условия труда, бережное хранение техники и более слаженная организация
+            ежедневной работы.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 7. Результат ============ -->
+  <section class="slide">
+    <div class="slide-bar"></div>
+
+    <header class="slide-header">
+      <h2 class="slide-title">Результат</h2>
+    </header>
+
+    <div class="content content--stack">
+      <p class="lead">
+        Объём задач, возлагаемых на МБУ «Зеленстрой», последовательно растёт — и учреждение готово
+        отвечать на этот рост.
+      </p>
+
+      <div class="triple" style="grid-template-columns:1fr 1fr;">
+        <div class="info-card">
+          <h3>Самостоятельность</h3>
+          <p>
+            Обновление техники, сотрудничество с ФСИН и обучение кадров позволяют брать новые задачи
+            без привлечения подрядчиков.
+          </p>
+        </div>
+
+        <div class="info-card info-card--accent">
+          <h3>Управляемость и оперативность</h3>
+          <p>
+            Ключевое преимущество для администрации города — прямое подчинение учреждения, которое
+            обеспечивает быструю постановку задач, прозрачный контроль и оперативное реагирование.
+          </p>
+        </div>
+      </div>
+
+      <div class="accent-plaque" style="margin-top:0;">
+        Учреждение готово к дальнейшему росту объёма работ — за счёт собственных ресурсов, команды
+        и выстроенных процессов.
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
