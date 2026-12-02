@@ -20,15 +20,15 @@
   --purple-900:#4A148C;
   --purple-700:#6A1B9A;
 
-  --ink:#17212B;          /* основной тёмный цвет заголовков */
-  --text:#3B4553;         /* основной текст */
-  --muted:#6B7280;        /* второстепенный текст */
+  --ink:#17212B;
+  --text:#3B4553;
+  --muted:#6B7280;
 
-  --soft-green:#F4F8F4;   /* светлая плашка под зелёный акцент */
-  --soft-purple:#F6F2FA;  /* светлая плашка под фиолетовый акцент */
-  --line:#E6E8EC;         /* тонкие линии/обводки */
+  --soft-green:#F4F8F4;
+  --soft-purple:#F6F2FA;
+  --line:#E6E8EC;
 
-  --grad:linear-gradient(90deg,#2E7D32 0%,#4A148C 100%);       /* декоративные полосы */
+  --grad:linear-gradient(90deg,#2E7D32 0%,#4A148C 100%);
   --grad-diag:linear-gradient(135deg,#2E7D32 0%,#4A148C 100%);
 }
 
@@ -42,7 +42,7 @@
 html,body{ margin:0; padding:0; }
 
 body{
-  background:#E8E9EE;                       /* нейтральный фон вокруг слайдов */
+  background:#E8E9EE;
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   font-size:15px;
   line-height:1.5;
@@ -65,13 +65,15 @@ main{
   position:relative;
   width:1280px;
   height:720px;
-  padding:54px 64px 46px;
+  padding:48px 64px 44px;
   background:#FFFFFF;
-  overflow:hidden;                          /* ничего не вылезает за границы */
+  overflow:hidden;
   display:flex;
   flex-direction:column;
+  /* Заголовок остаётся сверху, контент заполняет остаток высоты */
+  justify-content:flex-start;
   border-radius:6px;
-  box-shadow:0 12px 34px rgba(25,30,50,.14); /* только для экрана, в печати снимается */
+  box-shadow:0 12px 34px rgba(25,30,50,.14);
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
 }
@@ -84,10 +86,10 @@ main{
   background:var(--grad);
 }
 
-/* ---------- Заголовок слайда с акцентной вертикальной линией ---------- */
+/* ---------- Заголовок слайда ---------- */
 .slide-header{
   flex:0 0 auto;
-  margin-bottom:24px;
+  margin-bottom:18px;          /* компактный, но достаточный отступ */
 }
 
 .slide-title{
@@ -114,11 +116,11 @@ main{
 /* ---------- Контентная область ---------- */
 .content{
   flex:1 1 auto;
-  min-height:0;                             /* важно: не даёт контенту «распирать» слайд */
+  min-height:0;
   display:flex;
 }
 
-/* Двухколоночная раскладка (текст + медиа) */
+/* Двухколоночная раскладка: колонки растягиваются по высоте */
 .content--split{
   gap:40px;
   align-items:stretch;
@@ -129,14 +131,15 @@ main{
   min-width:0;
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:20px;
+  justify-content:center;     /* вертикальное центрирование стопки карточек */
 }
 
 .col-media{
   flex:0 0 500px;
   min-width:0;
   display:flex;
-  align-items:center;
+  align-items:center;         /* одиночное фото по центру */
 }
 
 .col-media img{
@@ -149,24 +152,27 @@ main{
   box-shadow:0 10px 26px rgba(25,30,50,.16);
 }
 
-/* Две фотографии друг под другом (слайд 4) */
+/* Две фотографии друг под другом (слайд 4) — заполняют высоту колонки */
 .col-media--stack{
+  display:flex;
   flex-direction:column;
   gap:16px;
+  height:100%;
   align-items:stretch;
 }
 .col-media--stack img{
+  flex:1 1 0;
   width:100%;
-  height:auto;
+  min-height:0;
+  object-fit:cover;
   border-radius:16px;
+  box-shadow:0 10px 26px rgba(25,30,50,.16);
 }
-.col-media--stack img:nth-child(1){ flex:0 0 235px; height:235px; }
-.col-media--stack img:nth-child(2){ flex:0 0 305px; height:305px; }
 
 /* ---------- Типографика ---------- */
 .lead{
   margin:0;
-  font-size:18px;
+  font-size:19.5px;
   line-height:1.45;
   font-weight:500;
   color:#2B3542;
@@ -174,7 +180,7 @@ main{
 
 .body-text{
   margin:0;
-  font-size:15.5px;
+  font-size:16.5px;
   line-height:1.6;
   color:var(--text);
 }
@@ -183,8 +189,8 @@ main{
 .card{
   background:var(--soft-green);
   border-left:4px solid var(--green-700);
-  border-radius:14px;
-  padding:18px 22px 18px 20px;
+  border-radius:16px;
+  padding:26px 28px 24px;
 }
 
 .card--purple{
@@ -195,7 +201,7 @@ main{
 .card-title{
   margin:0 0 4px;
   font-family:'Montserrat',system-ui,sans-serif;
-  font-size:16px;
+  font-size:17.5px;
   font-weight:700;
   line-height:1.25;
   color:var(--green-900);
@@ -204,8 +210,8 @@ main{
 .card--purple .card-title{ color:var(--purple-900); }
 
 .card-sub{
-  margin:0 0 10px;
-  font-size:13px;
+  margin:0 0 12px;
+  font-size:13.5px;
   color:var(--muted);
 }
 
@@ -215,13 +221,13 @@ main{
   padding:0;
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:10px;
 }
 
 .list li{
   position:relative;
-  padding-left:18px;
-  font-size:14px;
+  padding-left:20px;
+  font-size:15.5px;
   line-height:1.45;
   color:var(--text);
 }
@@ -229,8 +235,8 @@ main{
 .list li::before{
   content:"";
   position:absolute;
-  left:0; top:7px;
-  width:7px; height:7px;
+  left:0; top:8px;
+  width:8px; height:8px;
   border-radius:2px;
   background:var(--green-700);
 }
@@ -239,12 +245,11 @@ main{
 
 /* ---------- Акцентная плашка ---------- */
 .accent-plaque{
-  margin-top:auto;
-  padding:16px 20px;
-  border-radius:14px;
+  padding:20px 24px;
+  border-radius:16px;
   border:1px solid rgba(74,20,140,.15);
   background:linear-gradient(135deg,rgba(46,125,50,.10) 0%,rgba(74,20,140,.10) 100%);
-  font-size:14.5px;
+  font-size:16px;
   line-height:1.5;
   font-weight:500;
   color:#2F3A46;
@@ -257,14 +262,14 @@ main{
   padding:0;
   display:flex;
   flex-direction:column;
-  gap:18px;
+  gap:24px;
 }
 
 .feature-list li{
   display:flex;
   align-items:center;
-  gap:22px;
-  padding:24px 26px;
+  gap:24px;
+  padding:32px 34px;
   border-radius:16px;
   border:1px solid var(--line);
   background:var(--soft-green);
@@ -277,10 +282,10 @@ main{
 
 .feature-key{
   flex:0 0 auto;
-  padding:6px 18px;
+  padding:8px 22px;
   border-radius:999px;
   font-family:'Montserrat',system-ui,sans-serif;
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
   color:#FFFFFF;
   white-space:nowrap;
@@ -293,7 +298,7 @@ main{
 
 .feature-list p{
   margin:0;
-  font-size:16px;
+  font-size:17.5px;
   line-height:1.5;
   color:var(--text);
 }
@@ -305,13 +310,13 @@ main{
   padding:0;
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:16px;
 }
 
 .work-list li{
   position:relative;
-  padding-left:20px;
-  font-size:14px;
+  padding-left:22px;
+  font-size:15.5px;
   line-height:1.45;
   color:var(--text);
 }
@@ -319,7 +324,7 @@ main{
 .work-list li::before{
   content:"";
   position:absolute;
-  left:0; top:6px;
+  left:0; top:7px;
   width:8px; height:8px;
   border-radius:50%;
   background:var(--grad-diag);
@@ -334,6 +339,7 @@ main{
 .media-grid{
   flex:0 0 572px;
   min-width:0;
+  height:100%;
   display:grid;
   grid-template-columns:1fr 1fr;
   grid-template-rows:1fr 1fr;
@@ -354,20 +360,24 @@ main{
 /* ---------- Три карточки в ряд (слайд 6) ---------- */
 .content--stack{
   flex-direction:column;
-  justify-content:center;
-  gap:24px;
+  justify-content:center;      /* контент по центру оставшейся высоты */
+  gap:32px;
 }
 
 .triple{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  gap:28px;
+}
+
+.triple--two{
+  grid-template-columns:1fr 1fr;
 }
 
 .info-card{
   position:relative;
   overflow:hidden;
-  padding:26px 22px 24px;
+  padding:34px 30px 32px;
   border:1px solid var(--line);
   border-radius:16px;
   background:#FFFFFF;
@@ -383,9 +393,9 @@ main{
 }
 
 .info-card h3{
-  margin:0 0 10px;
+  margin:0 0 12px;
   font-family:'Montserrat',system-ui,sans-serif;
-  font-size:17px;
+  font-size:19px;
   font-weight:700;
   line-height:1.25;
   color:var(--green-900);
@@ -393,7 +403,7 @@ main{
 
 .info-card p{
   margin:0;
-  font-size:14px;
+  font-size:16px;
   line-height:1.55;
   color:var(--text);
 }
@@ -409,8 +419,7 @@ main{
 .content--hero{
   flex-direction:column;
   justify-content:center;
-  gap:26px;
-  padding-bottom:30px;
+  gap:28px;
 }
 
 .hero-mark{
@@ -423,7 +432,7 @@ main{
 .hero-text{
   margin:0;
   max-width:1040px;
-  font-size:26px;
+  font-size:28px;
   line-height:1.55;
   color:#2B3542;
 }
@@ -488,7 +497,7 @@ main{
 .prepared{
   margin-top:44px;
   max-width:660px;
-  padding:20px 26px;
+  padding:22px 28px;
   border-left:4px solid var(--purple-700);
   border-radius:14px;
   background:var(--soft-purple);
@@ -527,7 +536,7 @@ main{
   display:block;
   height:88px;
   width:auto;
-  object-fit:contain;      /* логотипы не искажаются */
+  object-fit:contain;
 }
 
 .logo--er{ justify-self:start; }
@@ -545,7 +554,6 @@ main{
    ========================================================= */
 @media print{
 
-  /* Стандартный слайд PowerPoint 16:9 — 338.7 × 190.5 мм = 1280 × 720 px */
   @page{
     size:338.7mm 190.5mm;
     margin:0;
@@ -572,7 +580,6 @@ main{
     break-inside:avoid;
   }
 
-  /* чтобы не появлялась пустая страница в конце документа */
   .slide:last-child{
     page-break-after:auto;
     break-after:auto;
@@ -707,7 +714,7 @@ main{
     </header>
 
     <div class="content content--split">
-      <div class="col-text" style="justify-content:center;">
+      <div class="col-text">
         <p class="lead">
           Обновление парка техники и оборудования позволяет выполнять больше работ собственными силами,
           экономя на аренде спецтехники и услугах подрядчиков.
@@ -736,7 +743,7 @@ main{
     </header>
 
     <div class="content content--split">
-      <div class="col-text" style="justify-content:center;">
+      <div class="col-text">
         <p class="lead">
           Функционал учреждения охватывает широкий спектр городских работ — от повседневного содержания
           до точечного восстановления объектов:
@@ -825,7 +832,7 @@ main{
         отвечать на этот рост.
       </p>
 
-      <div class="triple" style="grid-template-columns:1fr 1fr;">
+      <div class="triple triple--two">
         <div class="info-card">
           <h3>Самостоятельность</h3>
           <p>
@@ -843,7 +850,7 @@ main{
         </div>
       </div>
 
-      <div class="accent-plaque" style="margin-top:0;">
+      <div class="accent-plaque">
         Учреждение готово к дальнейшему росту объёма работ — за счёт собственных ресурсов, команды
         и выстроенных процессов.
       </div>
